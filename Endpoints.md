@@ -1,5 +1,3 @@
-# Endpoints
-
 Here are all the API endpoints, documented. The actual URLs and such are not listed, due to this being a semi private API (meaning that some parts of it are accessible to the public, but it is not intended for public usage).
 
 ## Basic response
