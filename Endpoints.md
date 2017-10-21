@@ -29,9 +29,13 @@ This endpoint does not use the standard response. It returns a JSON object with 
 {"l":["en","de"]}
 ```
 
+### Ratelimit
+
+5 requests every 10 seconds.
+
 ### Status code
 
-The endpoint will always reply with status code 200 (OK).
+The endpoint will reply with 200 (OK) or 429 if the client is ratelimited.
 
 ## GET /languages/{language}
 
@@ -41,6 +45,10 @@ This endpoint gets the language file as a JSON object.
 
 This endpoint returns a standard response. If successful, the message will be the the JSON language object as a string.
 
+### Ratelimit
+
+5 requests every 60 seconds.
+
 ### Status code
 
 Please refer to the following table:
@@ -48,6 +56,7 @@ Please refer to the following table:
 Code | Meaning
 --- | --- 
 400 | Invalid language
+429 | Ratelimited
 502 | Internal error processing language
 200 | Success
 
@@ -80,6 +89,10 @@ This is an example body:
 }
 ```
 
+### Ratelimit
+
+5 requests every 5 seconds.
+
 ### Status code
 
 Please refer to the following table:
@@ -90,6 +103,7 @@ Code | Meaning
 401 | No auth token provided
 403 | Access denied (token invalid)
 422 | Body invalid (can't be converted to JSON)
+429 | Ratelimited
 502 | Internal error processing language
 204 | Success, no return body
 
